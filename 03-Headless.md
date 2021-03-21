@@ -48,7 +48,6 @@ driver.quit();
 </pre>
 
 ## Notes
-Note
 * If someone asks, how will you run selenium script without opening the browser, say using headless browser like HtmlUnitDriver.
 * Before the HtmlUnitDriver was part of the selenium web driver 
 * However after 3.0 HtmlUnitDriver is not part of it and we have to download it separately.
