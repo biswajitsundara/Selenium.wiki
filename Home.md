@@ -24,4 +24,9 @@ Selenium WebDriver drives the browsers like a real user would either locally or 
 * Then during execution this command will be sent to the chrome driver API and it will open the URL in a chrome browser. 
 * This will look like as if a real user has opened the browser.
 
+## Releases
+* Selenium webdriver first released on July 2011
+* The current stable version is 3.141.59 and was released on 2018
+* The new release is 4.0 but its beta version
+
 Ref: https://www.selenium.dev/
