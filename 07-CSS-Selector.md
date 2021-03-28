@@ -184,7 +184,7 @@ WebElement child1 = driver.findElementByCssSelector("ul#drinks li:nth-child(2)")
 System.out.println("The 2nd child is = " +child1.getText());
 </pre>
 
-##12. CSS Selector: Parent
+## 12. CSS Selector: Parent
 * Parent of an element can be represented as "/.." in Xpath and ":parent" in CSS selectors. 
 * For example, if you want to indicate parent of the list item of class 'blue' 
 * Syntax: `Locate Element : parent`
@@ -193,7 +193,7 @@ WebElement parent = driver.findElementByCssSelector("li.blue:parent");
 System.out.println("The parent is= " +parent.getAttribute("id"));
 </pre>
 
-##13. CSS Selector: Next Sibling
+## 13. CSS Selector: Next Sibling
 * Next sibling is nothing but next adjacent element which is inside the same parent on the page. 
 * An adjacent sibling combinator selector allows you to select an element that is directly after another specific element. 
 * For example, If you want to select the sibling of "li" element with class "blue" which is 'second' list item
