@@ -24,7 +24,7 @@ When we don't have an option to choose Id or Name, we should prefer using CSS lo
 * End-with (suffix)
 * Inner Text (doesn’t work in WD)
 
-## CSS Selector: ID
+## 1. CSS Selector: ID
 * Syntax:  `htmltag#Value of ID` attribute
 * HTML tag – It is the tag which is used to denote the web element which we want to access.
 * `#` – The hash sign is used to symbolize ID attribute. It is mandatory to use hash sign if ID attribute is being used to create CSS Selector.
@@ -43,7 +43,7 @@ WebElement username = driver.findElementByCssSelector("input#usernameOrEmail");
 username.sendKeys("def@gmail.com");
 </pre>	 
 
-## CSS Selector: Class
+## 2. CSS Selector: Class
 * Syntax: `htmltag.Class` attribute
 * The dot sign is used to symbolize Class attribute. 
 * It is mandatory to use dot sign if a Class attribute is being used to create CSS Selector.
@@ -58,7 +58,7 @@ WebElement username = driver.findElementByCssSelector("input.form-text-input");
 username.sendKeys("ghi@gmail.com");
 </pre>
 
-## CSS Selector: Attribute
+## 3. CSS Selector: Attribute
 * Syntax `htmltag[attribute=Value of attribute]`
 * Attribute – It is the attribute we want to use to create CSS Selector. It can be value, type, name etc. 
 * It is recommended to choose an attribute whose value uniquely identifies the web element.
@@ -74,7 +74,7 @@ WebElement username = driver.findElementByCssSelector("input[id='usernameOrEmail
 username.sendKeys("abc@gmail.com");
 </pre>
 
-## CSS Selector: Multiple Attributes
+## 4. CSS Selector: Multiple Attributes
 Syntax- `tagname[attribute1='value1'][attribute2='value2']`
 
 **Example**
@@ -84,7 +84,7 @@ WebElement userName = driver.findElementByCssSelector("input[id='username'][name
 userName.sendKeys("abc@gmail.com");
 </pre>
 
-## Selector: Contains
+## 5. Selector: Contains
 In CSS we will use * symbol to check particular attribute contains that value or not
 * Syntax- tagname[attribute*='value']
 * It will partially check if link title contains "Password lost" if yes then it will match.
@@ -96,7 +96,7 @@ WebElement link = driver.findElementByCssSelector("a[id*='word'");
 link.click();
 </pre>
 
-## CSS Selector: Starts-with
+## 6. CSS Selector: Starts-with
 * Syntax: tagname[attribute^='&lt;string&gt;']
 
 **Example**
@@ -135,3 +135,75 @@ WebElement link = driver.findElementByCssSelector("a:contains('Forgot Your Passw
    * link.click();
 Please note, the contains() method doesn’t work in webDriver. It works in Selenium IDE.
 </pre>
+
+## 9. CSS Selector: Direct Child
+* A direct child of an element is denoted as "/" in Xpath and ">" in CSS selector. 
+* See the example below for a direct child "li" for a "ul" element
+* Syntax: `parent node > child node`
+
+<pre>
+WebElement parent = driver.findElementByCssSelector("ul#drinks");
+System.out.println("The parent is= " +parent.getAttribute("id"));
+WebElement child = driver.findElementByCssSelector("ul>li");
+System.out.println("The child is = " +child.getText());
+</pre>
+
+## 10. CSS Selector: Child or Subchild
+* A subchild of an element is denoted as "//" in Xpath and a wehite-space(" ") in CSS selector. 
+* See the example below for a child/subchild "li" for a "ul" element:
+* Syntax:  `parent_node<space>child_node` 
+
+<pre>
+WebElement parent = driver.findElementByCssSelector("ul#drinks");
+System.out.println("The parent is= " +parent.getAttribute("id"));
+WebElement child = driver.findElementByCssSelector("ul li");
+System.out.println("The child is = " +child.getText());
+</pre>
+
+## 11. CSS Selector: nth Child
+For finding 'nth' child, in Xpath we denote as "[n]" and in CSS we denote as ":nth-of-type(n)". 
+<pre>
+&lt;ol id="drinks"&gt;
+&lt;ol id="drinks"&gt;
+&lt;li&gt;Coffee&lt;/li&gt;
+  &lt;li&gt;Tea&lt;/li&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+  &lt;li&gt;Soup&lt;/li&gt;
+  &lt;li&gt;Soft Drinks&lt;/li&gt;
+&lt;/ol&gt;
+</pre>
+* If we want to select the "fifth li element" (Soft Drinks) in this list, `ol#drinks li:nth-of-type(5)`
+* If we want to get the "fifth element" only if it is a li element, we can use a filtered nth-child `ul#drinks li:nth-child(5)`
+<pre>
+WebElement parent = driver.findElementByCssSelector("ul#drinks");
+System.out.println("The parent is= " +parent.getAttribute("id"));
+WebElement child = driver.findElementByCssSelector("ul#drinks li:nth-of-type(5)");
+System.out.println("The 5th child is = " +child.getText());
+		
+WebElement child1 = driver.findElementByCssSelector("ul#drinks li:nth-child(2)");
+System.out.println("The 2nd child is = " +child1.getText());
+</pre>
+
+##12. CSS Selector: Parent
+* Parent of an element can be represented as "/.." in Xpath and ":parent" in CSS selectors. 
+* For example, if you want to indicate parent of the list item of class 'blue' 
+* Syntax: `Locate Element : parent`
+<pre>
+WebElement parent = driver.findElementByCssSelector("li.blue:parent");
+System.out.println("The parent is= " +parent.getAttribute("id"));
+</pre>
+
+##13. CSS Selector: Next Sibling
+* Next sibling is nothing but next adjacent element which is inside the same parent on the page. 
+* An adjacent sibling combinator selector allows you to select an element that is directly after another specific element. 
+* For example, If you want to select the sibling of "li" element with class "blue" which is 'second' list item
+* Syntax: `LocateElement + html tag`
+<pre>
+WebElement fstsib = driver.findElementByCssSelector("li.blue+li");
+System.out.println("The 1st sibling is= " +fstsib.getText());
+
+WebElement scndsib = driver.findElementByCssSelector("li.blue+li+li");
+System.out.println("The 1st sibling is= " +scndsib.getText());
+</pre>
+ 
+Reference: https://www.w3schools.com/cssref/css_selectors.asp
