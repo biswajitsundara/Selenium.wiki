@@ -110,3 +110,28 @@ link.click();
 WebElement username = driver.findElementByCssSelector("input[id^='user']");
 username.sendKeys("mno@gmail.com");
 </pre> 
+
+## 7. CSS Selector: Ends-with
+Syntax: `tagname[attribute$='<string>']`
+
+<pre>
+&lt;input type="text" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
+	 * tagname[attribute$='&lt;string&gt;']
+	 * tagname= input
+	 * attribute=id 
+	 * string=user (we are giving partial string instead of usernameOrEmail)
+WebElement username = driver.findElementByCssSelector("input[id$='Email']");
+username.sendKeys("pqrs@gmail.com");
+</pre> 
+
+## 8. CSS Selector: Inner Text
+Inner Text is the text between the tags. 
+* For example, if the link text is "Forgot your password" 
+* Then it's an inner text between anchor tags. 
+* &lt;a href=”abc.html"&gt;Forgot your password?&lt;/a&gt;
+* Syntax:  tagname: contains('innertext')
+<pre>
+WebElement link = driver.findElementByCssSelector("a:contains('Forgot Your Password?')");
+   * link.click();
+Please note, the contains() method doesn’t work in webDriver. It works in Selenium IDE.
+</pre>
