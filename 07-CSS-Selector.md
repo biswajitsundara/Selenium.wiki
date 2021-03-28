@@ -33,7 +33,7 @@ When we don't have an option to choose Id or Name, we should prefer using CSS lo
 
 **Example**
 <pre>
-&lt;input type="text" autocapitalize="off" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
+&lt;input type="text" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
 
   * tagname#id
   * tagname= input
@@ -50,7 +50,7 @@ username.sendKeys("def@gmail.com");
 
 **Example**
 <pre>
-&lt;input type="text" autocapitalize="off" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
+&lt;input type="text" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
      * tagname.classname
      * tagname= input
      * class name= 'form-text-input'
@@ -66,7 +66,7 @@ username.sendKeys("ghi@gmail.com");
 
 **Example**
 <pre>
-&lt;input type="text" autocapitalize="off" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
+&lt;input type="text" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
      * tagname= input
      * attribute=id
      * value= 'usernameOrEmail' 
@@ -101,7 +101,7 @@ link.click();
 
 **Example**
 <pre>
-&lt;input type="text" autocapitalize="off" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
+&lt;input type="text" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
     * tagname[attribute^='&lt;string&gt;']
     * tagname= input
     * attribute=id 
