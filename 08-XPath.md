@@ -1,6 +1,11 @@
-XPath is a locator used in selenium. 
+XPath stands for XML path. It helps to identify elements by navigating through the HTML structure of the page.
+* This is one of the most commonly used locator strategy in Selenium.
 * This locator finds the location of the element using HTML DOM structure. 
-* Syntax - `//tagname[@attribute='value']`
+* There are two types of XPaths : `Absolute` & `Relative`
+
+## XPath Syntax
+Syntax - `//tagname[@attribute='value']`
+
 * // : Selects current node.
 * Tagname: Tagname of the particular node.
 * @: Select attribute.
@@ -14,23 +19,14 @@ XPath is a locator used in selenium.
 //img[@alt='some text']
 </pre>
 
-## Types of x-path
-* Absolute x-path (from the head till the node)
-* Relative x-path (all other x paths) 
-
-## Different relative XPaths
-* Basic Relative (use id, class, name etc)
-* Contains (Partial Relative XPath)
-* Starts-With (Partial Relative XPath)
-* Ends-With  (Partial Relative XPath)
-* TextBased XPath  'text() '
-* And-OR (Multiple XPaths)
-
-## Absolute X- Path
+ 
+## Absolute XPaths
 * It is the direct way to find the element
 * The disadvantage of the absolute XPath is that if there are any changes made in the path of the element then that XPath gets failed. 
 * The key characteristic of XPath is that it begins with the single forward slash(/) ,which means you can select the element from the root node.
 * Example: html/body/div[1]/section/div[1]/div/div/div/div[1]/div/div/div/div/div[3]/div[1]/div/h4[1]/b
+* Follow the below approach to find the absolute xpath
+* Right click on element -> Inspect element -> Highlight to the code in the DOM. Then right click -> copy -> copy x path
 
 ## When to use Xpath locator?
 * If you can't identify element perfectly with CSS and other locators. Go for Xpath
@@ -39,9 +35,6 @@ XPath is a locator used in selenium.
 * If you want to pick an element based on text, attribute, multiple attributes.. go for XPath again.
 * If you want to find, element inside another element inside another, go for Xpath.
 
-## How to find the absolute X-Path?
-Right click on element -> Inspect element -> Highlight to the code in the DOM. Then right click -> copy -> copy x path
-
 ## Relative x-path
 For Relative Xpath the path starts from the middle of the HTML DOM structure. 
 * It starts with the double forward slash (//)
@@ -49,6 +42,14 @@ For Relative Xpath the path starts from the middle of the HTML DOM structure.
 * You can start from the middle of the HTML DOM structure and no need to write long xpath. 
 * Relative x paths are either attribute based or text based.
 * Example - `//*[@class='featured-box']//*[text()='Testing']`
+
+## Relative XPath Types
+* Basic Relative (use id, class, name etc)
+* Contains (Partial Relative XPath)
+* Starts-With (Partial Relative XPath)
+* Ends-With  (Partial Relative XPath)
+* TextBased XPath  'text() '
+* And-OR (Multiple XPaths)
 
 ## Basic relative Xpath
 XPath expression select nodes or list of nodes on the basis of attributes like ID , Name, Classname, etc. 
@@ -66,8 +67,6 @@ Xpath=//a[@href='http://demo.gman.com/']
 Xpath=//img[@src='//cdn.gman.com/images/home/java.png']
 </pre>
 
-## Partial Xpath
-Partial x path is a technique where we can locate element with a portion of the values. It uses functions like starts-with & contains.
 
 ## XPath using Contains()
 Contains() is a method used in XPath expression. 
@@ -95,4 +94,5 @@ Xpath=//*[contains(@href,'guru99.com')]
 
 
 
-
+## Note
+* Partial x path is a technique where we can locate element with a portion of the values. It uses functions like starts-with & contains.
