@@ -1,0 +1,112 @@
+CSS selector is a locator using which we can locate elements on webpage. 
+* This is the combination of an element selector and a selector value which identifies the web element within a web page. 
+* CSS Selector and Xpath are very much similar and the only difference in their construction protocol. 
+* Like Xpath, CSS selector can also locate web elements having no ID, class or Name.
+
+## When to use CSS Selector Locator?
+When we don't have an option to choose Id or Name, we should prefer using CSS locators as the best alternative. 
+* CSS is `Cascading Style Sheets` and it is defined to display HTML in structured and colorful styles are applied to webpage.
+* Selectors are patterns that match against elements in a tree, and as such form one of several technologies that can be used to select nodes in an XML document
+
+## What are the advantages of using CSS Selector?
+* CSS has more Advantage than Xpath
+* CSS is much more faster and simpler than the Xpath.
+* In IE Xpath works very slow, where as Css works faster when compared to Xpath.
+* This is more readable.
+
+## Different types of CSS Locator?
+* ID
+* Class
+* Attribute
+* Multiple Attribute
+* Contains (substring)
+* Starts-with (prefix)
+* End-with (suffix)
+* Inner Text (doesn’t work in WD)
+
+## CSS Selector: ID
+* Syntax:  `htmltag#Value of ID` attribute
+* HTML tag – It is the tag which is used to denote the web element which we want to access.
+* `#` – The hash sign is used to symbolize ID attribute. It is mandatory to use hash sign if ID attribute is being used to create CSS Selector.
+* Value of ID attribute – It is the value of an ID attribute which is being accessed.
+* The value of ID is always preceded by a hash sign.
+
+**Example**
+<pre>
+&lt;input type="text" autocapitalize="off" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
+
+  * tagname#id
+  * tagname= input
+  * id= 'usernameOrEmail'
+
+WebElement username = driver.findElementByCssSelector("input#usernameOrEmail");
+username.sendKeys("def@gmail.com");
+</pre>	 
+
+## CSS Selector: Class
+* Syntax: `htmltag.Class` attribute
+* The dot sign is used to symbolize Class attribute. 
+* It is mandatory to use dot sign if a Class attribute is being used to create CSS Selector.
+
+**Example**
+<pre>
+&lt;input type="text" autocapitalize="off" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
+     * tagname.classname
+     * tagname= input
+     * class name= 'form-text-input'
+WebElement username = driver.findElementByCssSelector("input.form-text-input");
+username.sendKeys("ghi@gmail.com");
+</pre>
+
+## CSS Selector: Attribute
+* Syntax `htmltag[attribute=Value of attribute]`
+* Attribute – It is the attribute we want to use to create CSS Selector. It can be value, type, name etc. 
+* It is recommended to choose an attribute whose value uniquely identifies the web element.
+* Value of attribute – It is the value of an attribute which is being accessed.
+
+**Example**
+<pre>
+&lt;input type="text" autocapitalize="off" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
+     * tagname= input
+     * attribute=id
+     * value= 'usernameOrEmail' 
+WebElement username = driver.findElementByCssSelector("input[id='usernameOrEmail']");
+username.sendKeys("abc@gmail.com");
+</pre>
+
+## CSS Selector: Multiple Attributes
+Syntax- `tagname[attribute1='value1'][attribute2='value2']`
+
+**Example**
+<pre>
+driver.get("https://login.salesforce.com/?locale=in");
+WebElement userName = driver.findElementByCssSelector("input[id='username'][name='username']");
+userName.sendKeys("abc@gmail.com");
+</pre>
+
+## Selector: Contains
+In CSS we will use * symbol to check particular attribute contains that value or not
+* Syntax- tagname[attribute*='value']
+* It will partially check if link title contains "Password lost" if yes then it will match.
+
+**Example**
+<pre>
+driver.get("https://login.salesforce.com/?locale=in");
+WebElement link = driver.findElementByCssSelector("a[id*='word'");
+link.click();
+</pre>
+
+## CSS Selector: Starts-with
+* Syntax: tagname[attribute^='&lt;string&gt;']
+
+**Example**
+<pre>
+&lt;input type="text" autocapitalize="off" class="form-text-input" id="usernameOrEmail" name="usernameOrEmail" value=""&gt;
+    * tagname[attribute^='&lt;string&gt;']
+    * tagname= input
+    * attribute=id 
+    * string=user (we are giving partial string instead of usernameOrEmail)
+
+WebElement username = driver.findElementByCssSelector("input[id^='user']");
+username.sendKeys("mno@gmail.com");
+</pre> 
